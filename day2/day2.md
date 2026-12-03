@@ -9,35 +9,410 @@
 
 ---
 
-## 1. Function declarations vs expressions
+## What is a function?
 
-**Analogy:** A **declaration** is a recipe written at the top of the kitchen so
-it's ready before cooking starts. An **expression** is buying the pre-made dish
-at the exact moment you need it — it doesn't exist until that line runs.
+A **function is a reusable block of code** that performs a particular task.
 
 ```js
-// Declaration — hoisted, can be called before its definition
-sayHi(); // works
-function sayHi() {
-  console.log("hi");
+function add(a, b) {
+  return a + b;
 }
 
-// Expression — NOT hoisted (the variable is, but its value isn't yet)
-// greet(); // ❌ TypeError: greet is not a function
-const greet = function () {
-  console.log("hello");
-};
+console.log(add(10, 20)); // 30
 ```
 
-**Gotcha:** Declaration bodies are hoisted fully. Expression variables are
-hoisted but stay `undefined` until that line executes.
+- `function` — tells JavaScript we are defining a function.
+- `add` — the function name.
+- `a`, `b` — parameters.
+- `return` — sends the result back.
+- `add(10, 20)` — calls the function.
+
+## Concepts to learn
+
+- [ ] Function declarations
+- [ ] Function expressions
+- [ ] Parameters vs arguments
+- [ ] `return` vs `console.log`
+- [ ] Arrow functions
+- [ ] Anonymous functions
+- [ ] Scope: global, function, block
+- [ ] Hoisting basics
+- [ ] Default parameters
+- [ ] Callback functions
+- [ ] IIFE (understand the basics)
+- [ ] Generator functions (later)
+- [ ] Async functions (later)
+
+---
+
+## 1. Function declaration
+
+A named function defined with the `function` keyword.
+
+**Syntax**
+
+```js
+function functionName(parameters) {
+  // code
+}
+```
+
+**Example**
+
+```js
+function greet(name) {
+  console.log("Hello " + name);
+}
+
+greet("Jai"); // Hello Jai
+```
+
+**How it works**
+
+1. JavaScript encounters the declaration.
+2. It creates the function.
+3. The function is available to be called.
+4. `greet("Jai")` passes `"Jai"` into the `name` parameter.
+5. The function runs its code.
+
+**Hoisting:** a declaration can be called before its position in the code.
+
+```js
+greet(); // Hello
+
+function greet() {
+  console.log("Hello");
+}
+```
+
+**When to use it:** when you need a named, reusable function.
 
 - **My words:**
 - **Level:** L?
 
 ---
 
-## 2. Parameters vs arguments
+## 2. Function expression
+
+A function created as part of an expression and assigned or passed somewhere.
+
+**Syntax**
+
+```js
+const functionName = function () {
+  // code
+};
+```
+
+**Example**
+
+```js
+const greet = function () {
+  console.log("Hello");
+};
+
+greet(); // Hello
+```
+
+**How it works**
+
+- `function () { ... }` creates a function.
+- The function is assigned to the variable `greet`.
+- `greet` holds a reference to that function.
+- `greet()` calls it.
+
+**Declaration vs expression:** an expression is not available before its
+assignment.
+
+```js
+greet(); // ❌ ReferenceError (const/let: temporal dead zone)
+
+const greet = function () {
+  console.log("Hello");
+};
+```
+
+With `var`, the variable exists but is `undefined` first, so calling it throws
+`TypeError: greet is not a function`.
+
+**When to use it:** when you want to store a function in a variable, pass it
+around, or use it as a value.
+
+### Named and anonymous function expressions
+
+```js
+// anonymous
+const greet = function () {
+  console.log("Hello");
+};
+
+// named (the function's own name is sayHello; greet is the variable)
+const greet2 = function sayHello() {
+  console.log("Hello");
+};
+```
+
+- **My words:**
+- **Level:** L?
+
+---
+
+## 3. Arrow function
+
+Another syntax for creating functions, introduced in ES6 (2015).
+
+**Syntax**
+
+```js
+const functionName = (parameters) => {
+  // code
+};
+```
+
+**Example**
+
+```js
+const add = (a, b) => {
+  return a + b;
+};
+
+console.log(add(10, 20)); // 30
+```
+
+Function expression vs arrow function:
+
+```js
+const add1 = function (a, b) { return a + b; }; // expression
+const add2 = (a, b) => { return a + b; };      // arrow
+```
+
+Differences: the `function` keyword is removed and `=>` is introduced.
+
+### Implicit return
+
+If the body is a **single expression**, drop the braces and `return`. JavaScript
+returns the result automatically.
+
+```js
+const add = (a, b) => a + b;
+// equivalent to:
+const addLong = (a, b) => {
+  return a + b;
+};
+```
+
+If you use braces, you **must** write `return`; otherwise the function returns
+`undefined`.
+
+```js
+const broken = (a, b) => { a + b; }; // returns undefined
+```
+
+### Special syntax rules
+
+```js
+const square = (number) => number * number; // one parameter: parens optional
+const groet = () => "Hello";                // no parameters
+const multiply = (a, b) => a * b;           // multiple parameters
+```
+
+### Important difference: `this`
+
+Arrow functions do **not** have their own `this`; they inherit it from the
+surrounding scope. Normal functions can have their own `this` depending on how
+they are called. (Studied properly later.)
+
+**When to use it:**
+
+- Array methods such as `.map()`, `.filter()`, `.find()`.
+- Callbacks.
+- Short functions.
+- When you want to preserve the surrounding `this`.
+
+- **My words:**
+- **Level:** L?
+
+---
+
+## 4. IIFE — Immediately Invoked Function Expression
+
+A function expression that executes immediately after it is created.
+
+**Syntax**
+
+```js
+(function () {
+  // code
+})();
+```
+
+**Example**
+
+```js
+(function () {
+  console.log("Executed immediately");
+})();
+```
+
+**How it works**
+
+1. `(function () { ... })` creates a function expression.
+2. The final `()` immediately invokes it.
+
+You do not need a variable or a separate call.
+
+**IIFE with parameters**
+
+```js
+(function (name) {
+  console.log("Hello " + name);
+})("Jai"); // Hello Jai
+```
+
+**Why use it:** historically, IIFEs created private scopes and avoided polluting
+the global scope. Modern JavaScript has block scope and modules, so they are less
+necessary for that today.
+
+- **My words:**
+- **Level:** L?
+
+---
+
+## 5. Generator function (later)
+
+A special function that can **pause** execution and continue later. It uses
+`function*` and the `yield` keyword.
+
+**Syntax**
+
+```js
+function* functionName() {
+  yield value;
+}
+```
+
+**Example**
+
+```js
+function* numbers() {
+  yield 10;
+  yield 20;
+  yield 30;
+}
+
+const result = numbers();
+
+console.log(result.next()); // { value: 10, done: false }
+console.log(result.next()); // { value: 20, done: false }
+console.log(result.next()); // { value: 30, done: false }
+console.log(result.next()); // { value: undefined, done: true }
+```
+
+**How it works**
+
+1. Calling `numbers()` creates a generator object.
+2. The function does not run all its code immediately.
+3. `.next()` starts or resumes execution.
+4. `yield` pauses the function and returns a value.
+5. The next `.next()` continues from where it paused.
+6. When finished, `done` becomes `true`.
+
+**When to use it:** when you need to produce values one at a time instead of all
+at once.
+
+- **My words:**
+- **Level:** L?
+
+---
+
+## 6. Async function (later)
+
+Used for asynchronous work such as fetching data from an API. It uses the
+`async` keyword.
+
+**Syntax**
+
+```js
+async function functionName() {
+  // asynchronous code
+}
+```
+
+**Example**
+
+```js
+async function getData() {
+  return "Hello";
+}
+
+getData().then((result) => {
+  console.log(result); // Hello
+});
+```
+
+**An async function always returns a Promise.** Even a normal string is wrapped
+in a fulfilled Promise.
+
+**Async with `await`**
+
+```js
+async function getUsers() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await response.json();
+  console.log(users);
+}
+
+getUsers();
+```
+
+**How it works**
+
+1. `async` makes the function return a Promise.
+2. `fetch()` starts an HTTP request.
+3. `await` waits for the Promise to settle before continuing inside the function.
+4. The response is converted to JSON.
+5. The data is printed.
+
+**When to use it:** API calls, database operations, reading files, and any
+Promise-based work.
+
+- **My words:**
+- **Level:** L?
+
+---
+
+## Comparison of all six
+
+| Function form        | Main purpose                       | Special syntax         |
+| -------------------- | ---------------------------------- | ---------------------- |
+| Function declaration | Define a reusable named function   | `function`             |
+| Function expression  | Store or use a function as a value | `const x = function()` |
+| Arrow function       | Concise function syntax            | `=>`                   |
+| IIFE                 | Execute immediately                | `()()`                 |
+| Generator            | Pause and resume execution         | `function*`, `yield`   |
+| Async                | Handle asynchronous operations     | `async`, `await`       |
+
+## Don't confuse these classifications
+
+These are not all mutually exclusive categories. For example:
+
+```js
+const greet = () => {
+  console.log("Hello");
+};
+```
+
+This is simultaneously:
+
+- an arrow function,
+- a function expression,
+- an anonymous function (no explicitly written function name).
+
+Also, **callback** describes how a function is used, not how it is declared.
+
+---
+
+## Parameters vs arguments
 
 **Analogy:** Parameters are the empty slots in a vending machine. Arguments are
 the coins you actually insert.
@@ -57,7 +432,7 @@ add(2, 3); // 2, 3 = arguments (actual values)
 
 ---
 
-## 3. `return` vs `console.log`
+## `return` vs `console.log`
 
 **Analogy:** `return` hands a finished product back to the customer.
 `console.log` just writes a receipt for you to look at — the customer gets
@@ -83,49 +458,7 @@ the function immediately — code after it never runs.
 
 ---
 
-## 4. Arrow functions
-
-**Analogy:** Arrow functions are the "shorthand" version of a function — same
-job, shorter writing.
-
-```js
-const add = (a, b) => a + b;          // implicit return
-const square = (n) => { return n * n; }; // explicit return
-const double = (n) => n * 2;          // one param: parens optional
-```
-
-**Gotcha:** Arrow functions do **not** have their own `this` (they inherit it)
-and cannot be used as constructors. That matters a lot in React and in object
-methods.
-
-- **My words:**
-- **Level:** L?
-
----
-
-## 5. Anonymous functions
-
-**Analogy:** A function without a name is like a temp worker — useful on the
-spot, not on the payroll.
-
-```js
-const nums = [1, 2, 3];
-const doubled = nums.map(function (n) { // anonymous here
-  return n * 2;
-});
-// arrow version, also anonymous:
-const doubled2 = nums.map((n) => n * 2);
-```
-
-**Gotcha:** Anonymous functions are fine as callbacks, but named functions show
-up in stack traces and are easier to debug.
-
-- **My words:**
-- **Level:** L?
-
----
-
-## 6. Scope: global, function, block
+## Scope: global, function, block
 
 **Analogy:** Scope is "who can see the box." A global box is on the street; a
 function box is inside a room; a block box is inside a drawer.
@@ -152,7 +485,7 @@ leaks out of `if`/`for` blocks. Inner scopes can *shadow* outer names.
 
 ---
 
-## 7. Hoisting basics
+## Hoisting basics
 
 **Analogy:** Hoisting is the engine lifting declarations to the top of their
 scope before running the code. `var` gets lifted but is empty; `let`/`const`
@@ -170,14 +503,15 @@ function fn() { return "hi"; }
 ```
 
 **Gotcha:** `let`/`const` live in the **temporal dead zone (TDZ)** from the top
-of the block until their declaration line. Accessing them earlier throws.
+of the block until their declaration line. Function declarations are fully
+hoisted; function expressions only hoist their variable.
 
 - **My words:**
 - **Level:** L?
 
 ---
 
-## 8. Default parameters
+## Default parameters
 
 **Analogy:** A default is a backup ingredient if the customer doesn't order one.
 
@@ -185,10 +519,10 @@ of the block until their declaration line. Accessing them earlier throws.
 function greet(name = "friend") {
   return `Hello, ${name}!`;
 }
-greet();        // "Hello, friend!"
-greet("Jai");   // "Hello, Jai!"
+greet();         // "Hello, friend!"
+greet("Jai");    // "Hello, Jai!"
 greet(undefined);// "Hello, friend!" — undefined triggers the default
-greet(null);    // "Hello, null!" — null does NOT trigger it
+greet(null);     // "Hello, null!" — null does NOT trigger it
 ```
 
 **Gotcha:** Defaults apply only for `undefined`, not `null` or `0`.
@@ -198,7 +532,7 @@ greet(null);    // "Hello, null!" — null does NOT trigger it
 
 ---
 
-## 9. Callback functions
+## Callback functions
 
 **Analogy:** A callback is "call me back when you're done." You hand a function
 to another function and it decides when to run it.
@@ -221,6 +555,47 @@ function itself. Async callbacks (`setTimeout`, `fetch`) come on Day 7.
 
 - **My words:**
 - **Level:** L?
+
+---
+
+## Learning priority (right now)
+
+| Form                 | Priority        |
+| -------------------- | --------------- |
+| Function declaration | Learn now       |
+| Function expression  | Learn now       |
+| Arrow function       | Learn now       |
+| IIFE                 | Understand basics |
+| Generator function   | Later           |
+| Async function       | Later           |
+
+## Quick recognition check (diagnostic only — not mastery evidence)
+
+1. Which function can be called before its declaration?
+   - [ ] Function declaration
+   - [ ] Function expression
+   - [ ] Arrow function
+
+2. Which function uses the `=>` symbol?
+   - [ ] IIFE
+   - [ ] Arrow function
+   - [ ] Generator function
+
+3. Which function pauses execution using `yield`?
+   - [ ] Async function
+   - [ ] Function expression
+   - [ ] Generator function
+
+4. Which function always returns a Promise?
+   - [ ] Async function
+   - [ ] Normal function declaration
+   - [ ] IIFE
+
+<details><summary>Answers</summary>
+
+1. Function declaration · 2. Arrow function · 3. Generator function · 4. Async function.
+
+</details>
 
 ---
 

@@ -15,8 +15,10 @@ problem-solving ability**, not completion speed and not code volume.
    learner stopped, what was verified, and what comes next.
 2. Resume from `MEMORY.md` → **Current position** and **Next action**. Do not
    restart a topic that is already verified unless the learner asks to revise it.
-3. State the plan for this session in one short line, then begin.
-4. If `MEMORY.md` is missing or stale, ask one question to establish state, then
+3. Skim `JS-RULES.md` for the rules already covered — use it as the shared
+   reference when teaching or correcting.
+4. State the plan for this session in one short line, then begin.
+5. If `MEMORY.md` is missing or stale, ask one question to establish state, then
    create/update it.
 
 ## 1. End of every session (mandatory)
@@ -28,6 +30,7 @@ Update `MEMORY.md` before finishing:
 - `Next action` (one concrete step).
 - Concept level changes (`L1/L2/L3`) **with evidence**, never by intent.
 - What was attempted, what failed, what is still shaky.
+- **`JS-RULES.md` updated** for any concept taught, verified, or corrected.
 - Open questions to revisit.
 
 Never fabricate progress. If the learner only watched/read, it is **not learned**.
@@ -91,6 +94,22 @@ Teach according to this. It is the learner's own description of how he learns.
 **His biggest difficulty is not understanding an explanation; it is converting
 understanding into independent problem-solving ability.** Therefore the approach
 must make him think, write, debug, explain, and apply concepts independently.
+
+### 2.8 Live preference updates (append as observed — do not ignore)
+
+When the learner states a difficulty, correction, or preference, **update this
+section immediately** (and mirror it in
+`.opencode/skills/learning-methodology/SKILL.md` and `MEMORY.md`). This is how the
+methodology adapts to him instead of repeating the same mistake. Date each entry.
+
+**2026-12-03 — "one thing at a time":**
+- After explaining one concept, give exactly **one** next action: either **one
+  check question** or **one exercise** — never both, and never concept +
+  contrast + check + exercise in the same turn.
+- Stop and wait for his answer/code before the next step.
+- A long multi-part message is a violation even if the content is correct.
+- When he flags pacing, also remove extra material from the current turn and
+  restate only the single next step.
 
 ---
 
@@ -165,6 +184,11 @@ Rules:
 - Notes: `dayN/dayN.md`, written in the learner's own words, with
   `Level: Lx — evidence`.
 - Never put notes in `.js` or exercise code in `.md`.
+- **Rulebook: `JS-RULES.md`** (repo root). Living, learner-facing reference for
+  every JS rule learned. Update it **in the same session** whenever a concept is
+  taught, verified, or corrected. Format: one rule → 3–10 line example → gotcha.
+  Mark shaky or unverified rules with ⚠️. Never let it claim more than was
+  actually verified.
 - One folder per day: `day1/`, `day2/`, … (lowercase, no zero-padding).
 - Git identity for this project: **Jai Surya `<jaisuriya2202@gmail.com>`**,
   remote `github.com/Jaisurya22/odin-project`. Never suggest another account.

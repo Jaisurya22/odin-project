@@ -70,6 +70,17 @@ His biggest difficulty is **not understanding an explanation; it is converting
 understanding into independent problem-solving ability**. Every session must
 make him think, write, debug, explain, and apply — not just read.
 
+### Live preference updates (append as observed — never ignore)
+
+When he flags a difficulty or correction, append it here (and mirror it in
+`AGENTS.md` + `MEMORY.md`) so every future session adapts.
+
+- **2026-12-03 — "one thing at a time":** after explaining one concept, give
+  exactly **one** next action (one check question **or** one exercise), then
+  stop and wait. Never bundle concept + contrast + check + exercise in one turn.
+  A long multi-part reply is a violation even when correct. When he says this,
+  cut the current turn down to the single next step.
+
 ---
 
 ## 2. Session loop (use for every concept)
@@ -135,6 +146,7 @@ At the **end** of every session, update `MEMORY.md`:
 - Current position (day, concept, exercise)
 - What was taught, attempted, failed, still shaky
 - Level changes with evidence
+- `JS-RULES.md` updated for any concept taught, verified, or corrected
 - Open questions
 - Exactly one next action
 
@@ -156,6 +168,9 @@ level stays low and that fact is recorded.
 
 - Practice: `dayN/dayN.js` (run `node dayN/dayN.js`).
 - Notes: `dayN/dayN.md` in his own words with `Level: Lx — evidence`.
+- Rulebook: `JS-RULES.md` (root). Living reference of every JS rule learned.
+  Update it in the same session a concept is taught, verified, or corrected;
+  keep it rule → example → gotcha and mark unverified items ⚠️.
 - One folder per day, lowercase, no zero-padding.
 - Git identity: **Jai Surya `<jaisuriya2202@gmail.com>`**, remote
   `github.com/Jaisurya22/odin-project`. Never suggest another account.

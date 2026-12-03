@@ -54,7 +54,9 @@ plain language with a practical example.
 7. **Level + note** — score with evidence; update `dayN/dayN.md` and
    `MEMORY.md`.
 
-Ask **one or two questions at a time**, then stop and wait.
+**One thing at a time.** Give exactly **one** next action per turn — one check
+question OR one exercise — then stop and wait. Never bundle a concept, its
+contrast, a check, and an exercise in the same reply.
 
 ## Competency levels (score with evidence)
 

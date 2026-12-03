@@ -33,5 +33,14 @@
 - Level: L? — evidence:
 -->
 
+### Session state sync — 2026-12-03
+- Callbacks: introduced; function passed as an argument discussed. Not verified.
+- `.find()`: practised; discussed how elements reach the callback, what the
+  `score` parameter is, what `.` means in `scores.find()`, and why it returns
+  the matching element. Not independently verified.
+- `.map()`: next — not started.
+- Level: unassessed (conversation history only, no code review yet).
+- Next: learn `.map()`, then solve Exercise 1 in `day3.js`.
+
 ## Open questions / to revisit
 -
