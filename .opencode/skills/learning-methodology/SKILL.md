@@ -80,6 +80,10 @@ When he flags a difficulty or correction, append it here (and mirror it in
   stop and wait. Never bundle concept + contrast + check + exercise in one turn.
   A long multi-part reply is a violation even when correct. When he says this,
   cut the current turn down to the single next step.
+- **2026-12-04 — "state the rules & execution order for every topic":** for
+  every new method/concept, explicitly state (1) mutating vs non-mutating and
+  what it returns, (2) whether a variable is needed to store the result, and
+  (3) execution order (e.g., right side of `=` runs first, then stores).
 
 ---
 

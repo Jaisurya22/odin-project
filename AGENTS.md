@@ -111,6 +111,12 @@ methodology adapts to him instead of repeating the same mistake. Date each entry
 - When he flags pacing, also remove extra material from the current turn and
   restate only the single next step.
 
+**2026-12-04 — "state the rules & execution order for every topic":**
+- For every new method or concept, explicitly state:
+  1. Whether it **mutates** the original or returns a **new** value (and what it returns).
+  2. Whether a **variable** is needed to store the result.
+  3. The **execution order** (e.g., right side of `=` runs first, then stores the return value).
+
 ---
 
 ## 3. Teaching protocol

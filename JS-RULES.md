@@ -4,10 +4,11 @@
 > parallel** with lessons, so it always matches what was actually taught and
 > verified. Format: **Rule → Example → Gotcha**. Still-shaky items are marked ⚠️.
 
-- **Last updated:** 2026-12-03
+- **Last updated:** 2026-12-04
 - **Covered so far:** variables, hoisting, TDZ, functions, params/args,
-  `return` vs `console.log`, scope, default parameters, callbacks.
-- **Next up:** `.map()`, then `.filter()`, `.find()`.
+  `return` vs `console.log`, scope, default parameters, callbacks, `.map()`,
+  `.filter()`, `.find()`.
+- **In progress (Day 3):** `shift`/`unshift`, `findIndex`, remaining Day 3 array methods.
 
 ---
 
@@ -160,14 +161,55 @@ applyTwice(2, double);   // ✅ passes the function
 applyTwice(2, double()); // ❌ calls it too early → NaN
 ```
 
-## 10. Array `.map()` — in progress
+## 10. Array `.map()` — verified 2026-12-04 (L2)
 
 - `.map(fn)` returns a new array with one result per element.
 - `fn` receives each element.
+- Use concise body `(n) => n * 2` (implicit return) **or** block body `(n) => { return n * 2; }` — never both.
+- `.map()` does not mutate the original array.
 
 ```js
 const nums = [1, 2, 3];
-nums.map((n) => n * 2); // [2, 4, 6]
+const doubled = nums.map((n) => n * 2); // [2, 4, 6]
+// nums is still [1, 2, 3]
 ```
 
-⚠️ Not yet verified independently — practice pending in `day3/day3.js`.
+Gotcha: inside a block-bodied callback you must `return` the value for the new array; concise bodies return automatically.
+
+Verified: `prices.map((price) => price + (price / 10))` on `[100, 250, 40]` → `[110, 275, 44]`, original unchanged.
+
+## 11. Array `.filter()` — verified 2026-12-04 (L2)
+
+- `.filter(fn)` returns a new array with only elements where `fn` returns `true`.
+- `fn` receives each element and must return `true` or `false`.
+- `.filter()` does not mutate the original array.
+
+```js
+const prices = [100, 250, 40];
+const cheap = prices.filter((p) => p < 200); // [100, 40]
+// prices is still [100, 250, 40]
+```
+
+Gotcha: returning the element itself instead of `true`/`false` won't filter correctly — `.filter()` checks truthiness of the return.
+
+Verified: `prices.filter((p) => p < 200)` on `[100, 250, 40]` → `[100, 40]`, original unchanged.
+
+## 12. Array `.find()` — verified 2026-12-04 (L2)
+
+- `.find(fn)` returns the **first element** where `fn` returns `true` (or `undefined` if none match).
+- `fn` receives each element and must return `true` or `false`.
+- `.find()` does **not** return a new array — it returns the matching element itself, or `undefined`.
+- `.find()` does not mutate the original array.
+
+```js
+const prices = [100, 250, 40];
+const over200 = prices.find((p) => p > 200); // 250
+// over200 === 250
+
+const missing = prices.find((p) => p > 999); // undefined
+// missing === undefined
+```
+
+Gotcha: `.find()` returns the **element**, not its index. If no element matches, it returns `undefined`. It stops at the first match — later elements are never checked.
+
+Verified: `prices.find((n) => n < 200)` on `[100, 200, 300, 400]` → `100`; `prices` unchanged.
